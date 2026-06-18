@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+output_*.png
+*.pdf
+.DS_Store
+.vscode/
+.idea/
+.venv/

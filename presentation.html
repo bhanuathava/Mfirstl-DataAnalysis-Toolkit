@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mfirstl Data Analysis Toolkit — Presentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+  }
+
+  .slide {
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 2px solid #1e1e30;
+    position: relative;
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: 30px;
+    right: 50px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f7971e, #ffd200, #f7971e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+
+  h1 span { background: none; -webkit-text-fill-color: #fff; }
+
+  .subtitle {
+    font-size: 22px;
+    color: #999;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  h2 .badge {
+    font-size: 16px;
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffd200;
+    margin-bottom: 12px;
+  }
+
+  p, li { font-size: 18px; color: #ccc; line-height: 1.8; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+  }
+
+  .card {
+    background: #1a1a2e;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #2a2a40;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(247, 151, 30, 0.1);
+  }
+
+  .card h3 { font-size: 20px; margin-bottom: 10px; }
+  .card p { font-size: 15px; color: #aaa; }
+  .card .emoji { font-size: 36px; margin-bottom: 10px; display: block; }
+
+  .code-block {
+    background: #0a0a18;
+    border: 1px solid #2a2a40;
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    color: #a0e8a0;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  .code-block .kw { color: #7c7cff; }
+  .code-block .str { color: #ffa07a; }
+  .code-block .cm { color: #666; }
+  .code-block .fn { color: #4fc3f7; }
+
+  img {
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid #2a2a40;
+    margin-top: 12px;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .feature-list li {
+    background: #1a1a2e;
+    border-radius: 10px;
+    padding: 14px 18px;
+    border-left: 4px solid #ffd200;
+    font-size: 16px;
+  }
+
+  .arch-box {
+    background: #1a1a2e;
+    border: 1px solid #2a2a40;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .arch-box .title {
+    font-weight: 700;
+    color: #ffd200;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .arch-box .desc { font-size: 13px; color: #888; }
+
+  .arch-arrow {
+    text-align: center;
+    color: #555;
+    font-size: 28px;
+    padding: 8px 0;
+  }
+
+  .output-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+  }
+
+  .output-row img { margin: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  th {
+    background: #2a2a40;
+    color: #ffd200;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #1e1e30;
+  }
+
+  tr:hover td { background: #1a1a2e; }
+
+  .highlight { color: #ffd200; font-weight: 600; }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(247, 151, 30, 0.3);
+  }
+
+  .footer-text { font-size: 14px; color: #555; margin-top: 30px; }
+
+  @media (max-width: 900px) {
+    .slide { padding: 40px 30px; }
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    .grid-2, .grid-3, .feature-list { grid-template-columns: 1fr; }
+    .output-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide">
+  <div style="text-align:center">
+    <div style="font-size:80px;margin-bottom:20px">&#128202;</div>
+    <h1 style="font-size:72px">Mfirstl</h1>
+    <div style="font-size:32px;color:#999;font-weight:300;margin-bottom:8px">Data Analysis Toolkit</div>
+    <div style="font-size:18px;color:#666;margin-bottom:40px">Explore &middot; Describe &middot; Visualize &middot; Distribute &middot; Infer</div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <span style="background:#1a1a2e;padding:8px 20px;border-radius:8px;border:1px solid #2a2a40">Python</span>
+      <span style="background:#1a1a2e;padding:8px 20px;border-radius:8px;border:1px solid #2a2a40">pandas</span>
+      <span style="background:#1a1a2e;padding:8px 20px;border-radius:8px;border:1px solid #2a2a40">matplotlib</span>
+      <span style="background:#1a1a2e;padding:8px 20px;border-radius:8px;border:1px solid #2a2a40">seaborn</span>
+      <span style="background:#1a1a2e;padding:8px 20px;border-radius:8px;border:1px solid #2a2a40">scipy</span>
+    </div>
+  </div>
+  <div class="slide-num">1 / 12</div>
+</div>
+
+<!-- SLIDE 2: Overview / Problem -->
+<div class="slide">
+  <h2><span class="badge">Why?</span> The Problem</h2>
+  <div class="grid-2">
+    <div>
+      <p style="font-size:20px;margin-bottom:20px">Data analysis in Python is powerful, but requires juggling multiple libraries with inconsistent APIs.</p>
+      <ul class="feature-list" style="grid-template-columns:1fr">
+        <li>&#128200; Loading & cleaning data &rarr; <strong>pandas</strong></li>
+        <li>&#128202; Statistics &rarr; <strong>scipy</strong></li>
+        <li>&#127912; Visualization &rarr; <strong>matplotlib / seaborn</strong></li>
+        <li>&#9881;&#65039; Distributions &rarr; <strong>scipy.stats</strong></li>
+        <li>&#129518; Inference &rarr; <strong>scipy / statsmodels</strong></li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:20px;margin-bottom:20px"><strong>The Solution:</strong> One unified toolkit with a consistent, beginner-friendly API.</p>
+      <div style="background:#1a1a2e;border-radius:14px;padding:28px;border:1px solid #2a2a40">
+        <div style="font-size:48px;text-align:center;margin-bottom:10px">&#129302;</div>
+        <p style="font-size:16px;text-align:center">5 classes &bull; 3 sample datasets &bull; Zero configuration<br>
+        <span class="highlight">load &rarr; explore &rarr; visualize &rarr; infer</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">2 / 12</div>
+</div>
+
+<!-- SLIDE 3: Architecture -->
+<div class="slide">
+  <h2><span class="badge">Architecture</span> Five Modular Classes</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:16px;margin:30px 0">
+    <div class="arch-box">
+      <div style="font-size:36px;margin-bottom:8px">&#128269;</div>
+      <div class="title">DataExplorer</div>
+      <div class="desc">Load, clean, filter, missing analysis, outlier detection</div>
+    </div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box">
+      <div style="font-size:36px;margin-bottom:8px">&#128200;</div>
+      <div class="title">DescriptiveStats</div>
+      <div class="desc">17-metric summary, histograms, box plots, correlation</div>
+    </div>
+    <div class="arch-arrow">&rarr;</div>
+    <div class="arch-box">
+      <div style="font-size:36px;margin-bottom:8px">&#127912;</div>
+      <div class="title">Visualizer</div>
+      <div class="desc">Scatter, line, bar, area, heatmap, pairplot</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="arch-box">
+      <div style="font-size:36px;margin-bottom:8px">&#128202;</div>
+      <div class="title">ProbabilityDistributions</div>
+      <div class="desc">PDF, CDF, Q-Q plot, distribution comparison, GoF tests</div>
+    </div>
+    <div class="arch-box">
+      <div style="font-size:36px;margin-bottom:8px">&#129518;</div>
+      <div class="title">StatisticalInference</div>
+      <div class="desc">CI, t-test, normality tests, z-test, rejection regions</div>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <div class="code-block">
+      <span class="cm"># One import, five modules</span><br>
+      <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> *<br>
+      df = load_sample_dataset(<span class="str">'iris'</span>)
+    </div>
+  </div>
+  <div class="slide-num">3 / 12</div>
+</div>
+
+<!-- SLIDE 4: Sample Datasets -->
+<div class="slide">
+  <h2><span class="badge">Data</span> Built-in Sample Datasets</h2>
+  <div class="grid-3">
+    <div class="card">
+      <span class="emoji">&#127800;</span>
+      <h3>Iris Dataset</h3>
+      <p>150 rows &bull; 5 columns</p>
+      <p style="font-size:14px;margin-top:8px">Flower measurements across 3 species. Ideal for classification, correlation, and distribution analysis.</p>
+      <div style="font-size:12px;color:#666;margin-top:10px">sepal_length, sepal_width, petal_length, petal_width, species</div>
+    </div>
+    <div class="card">
+      <span class="emoji">&#128176;</span>
+      <h3>Sales Data</h3>
+      <p>72 rows &bull; 7 columns</p>
+      <p style="font-size:14px;margin-top:8px">Monthly sales by product and region. Perfect for time series, group comparisons, and categorical analysis.</p>
+      <div style="font-size:12px;color:#666;margin-top:10px">month, product, region, sales, profit, quantity, satisfaction</div>
+    </div>
+    <div class="card">
+      <span class="emoji">&#127891;</span>
+      <h3>Student Scores</h3>
+      <p>50 rows &bull; 10 columns</p>
+      <p style="font-size:14px;margin-top:8px">Academic performance data with demographics. Great for t-tests, correlations, and educational analytics.</p>
+      <div style="font-size:12px;color:#666;margin-top:10px">study_hours, attendance, math/reading/writing scores</div>
+    </div>
+  </div>
+  <div class="code-block" style="margin-top:20px">
+    <span class="cm"># Load any dataset in one line</span><br>
+    df = load_sample_dataset(<span class="str">'iris'</span>)    <span class="cm"># 'sales' or 'students' also available</span><br>
+    df = load_sample_dataset(<span class="str">'sales'</span>)<br>
+    df = load_sample_dataset(<span class="str">'students'</span>)
+  </div>
+  <div class="slide-num">4 / 12</div>
+</div>
+
+<!-- SLIDE 5: Module 1 - Data Exploration -->
+<div class="slide">
+  <h2><span class="badge">1</span> Data Exploration</h2>
+  <p style="margin-bottom:20px">Inspect, clean, and prepare your data for analysis.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block">
+        <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> DataExplorer<br><br>
+        de = DataExplorer(df)<br>
+        <span class="fn">print</span>(de.info())<br>
+        de.plot_missing()<br>
+        de.fill_missing(<span class="str">'mean'</span>)<br>
+        outliers = de.detect_outliers_iqr(<span class="str">'sepal_length'</span>)
+      </div>
+      <ul class="feature-list" style="grid-template-columns:1fr;margin-top:16px">
+        <li>&#9989; Load CSV & export cleaned data</li>
+        <li>&#9989; Missing value table + bar chart</li>
+        <li>&#9989; Fill missing (mean/median/mode/zero)</li>
+        <li>&#9989; IQR outlier detection</li>
+        <li>&#9989; Row filtering & column renaming</li>
+      </ul>
+    </div>
+    <div>
+      <img src="output_missing.png" alt="Missing value analysis chart">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:6px">X-axis: Missing count &nbsp;|&nbsp; Y-axis: Column names</p>
+    </div>
+  </div>
+  <div class="slide-num">5 / 12</div>
+</div>
+
+<!-- SLIDE 6: Module 2 - Descriptive Statistics -->
+<div class="slide">
+  <h2><span class="badge">2</span> Descriptive Statistics</h2>
+  <p style="margin-bottom:20px">17 summary metrics per column + publication-quality plots.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block">
+        <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> DescriptiveStats<br><br>
+        ds = DescriptiveStats(df)<br>
+        <span class="fn">print</span>(ds.summary_table())<br>
+        ds.plot_histogram(<span class="str">'petal_length'</span>, bins=<span class="kw">15</span>)<br>
+        ds.plot_boxplot()<br>
+        ds.correlation_plot()
+      </div>
+      <table>
+        <tr><th>Metric</th><th>sepal_length</th><th>petal_length</th></tr>
+        <tr><td>Mean</td><td>5.8433</td><td>3.7580</td></tr>
+        <tr><td>Median</td><td>5.8000</td><td>4.3500</td></tr>
+        <tr><td>Std Dev</td><td>0.8281</td><td>1.7653</td></tr>
+        <tr><td>Skewness</td><td>0.3086</td><td>-0.2693</td></tr>
+        <tr><td>Kurtosis</td><td>-0.5521</td><td>-1.4021</td></tr>
+        <tr><td>CV (%)</td><td>14.17</td><td>46.97</td></tr>
+      </table>
+    </div>
+    <div>
+      <img src="output_histogram.png" alt="Rainbow histogram">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:6px">X-axis: petal_length values &nbsp;|&nbsp; Y-axis: Frequency</p>
+      <div class="output-row">
+        <div>
+          <img src="output_boxplot.png" alt="Box plot" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">X-axis: Columns &nbsp;|&nbsp; Y-axis: Value</p>
+        </div>
+        <div>
+          <img src="output_correlation.png" alt="Correlation" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">X &amp; Y: Column names</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">6 / 12</div>
+</div>
+
+<!-- SLIDE 7: Module 3 - Visualization -->
+<div class="slide">
+  <h2><span class="badge">3</span> Data Visualization</h2>
+  <p style="margin-bottom:20px">Every chart has labeled X &amp; Y axes, a bold title, and a consistent theme.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block">
+        <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> Visualizer<br><br>
+        vis = Visualizer(df)<br>
+        vis.scatter(<span class="str">'sepal_length'</span>, <span class="str">'petal_length'</span>,
+                    color_col=<span class="str">'species'</span>)<br>
+        vis.line(<span class="str">'month'</span>, <span class="str">'sales'</span>)<br>
+        vis.bar(<span class="str">'month'</span>, <span class="str">'sales'</span>)<br>
+        vis.correlation_heatmap()<br>
+        vis.pairplot(hue=<span class="str">'species'</span>)
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <span style="background:#1a1a2e;padding:6px 14px;border-radius:6px;font-size:13px;border-left:3px solid #4a7cf7">Scatter</span>
+        <span style="background:#1a1a2e;padding:6px 14px;border-radius:6px;font-size:13px;border-left:3px solid #e74c3c">Line</span>
+        <span style="background:#1a1a2e;padding:6px 14px;border-radius:6px;font-size:13px;border-left:3px solid #2ecc71">Bar</span>
+        <span style="background:#1a1a2e;padding:6px 14px;border-radius:6px;font-size:13px;border-left:3px solid #9b59b6">Area</span>
+        <span style="background:#1a1a2e;padding:6px 14px;border-radius:6px;font-size:13px;border-left:3px solid #e67e22">Heatmap</span>
+      </div>
+    </div>
+    <div>
+      <img src="output_scatter.png" alt="Scatter plot">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:6px">X-axis: sepal_length &nbsp;|&nbsp; Y-axis: petal_length &nbsp;|&nbsp; Color: species</p>
+      <img src="output_heatmap.png" alt="Heatmap" style="margin-top:12px">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:6px">X &amp; Y: Column names &nbsp;|&nbsp; Color: Pearson r (-1 to +1)</p>
+    </div>
+  </div>
+  <div class="slide-num">7 / 12</div>
+</div>
+
+<!-- SLIDE 8: Module 4 - Probability Distributions -->
+<div class="slide">
+  <h2><span class="badge">4</span> Probability Distributions</h2>
+  <p style="margin-bottom:20px">PDF, CDF, Q-Q plots, distribution comparison, and goodness-of-fit tests.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block">
+        <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> ProbabilityDistributions<br><br>
+        pd_dist = ProbabilityDistributions(df)<br>
+        pd_dist.plot_pdf(<span class="str">'sepal_length'</span>)<br>
+        pd_dist.plot_cdf(<span class="str">'sepal_length'</span>)<br>
+        pd_dist.qq_plot(<span class="str">'sepal_length'</span>)<br>
+        pd_dist.compare_distributions(<span class="str">'sepal_length'</span>)<br>
+        <span class="fn">print</span>(pd_dist.goodness_of_fit(<span class="str">'sepal_length'</span>))
+      </div>
+      <table>
+        <tr><th>Test</th><th>Statistic</th><th>P-value</th><th>Verdict</th></tr>
+        <tr><td>Shapiro-Wilk</td><td>0.9761</td><td>0.0102</td><td>Not normal</td></tr>
+        <tr><td>Kolmogorov-Smirnov</td><td>0.0887</td><td>0.1781</td><td>Normal</td></tr>
+        <tr><td>Anderson-Darling</td><td>0.8892</td><td>Crit=0.767</td><td>Not normal</td></tr>
+        <tr><td>D'Agostino-Pearson</td><td>5.7356</td><td>0.0568</td><td>Normal</td></tr>
+      </table>
+    </div>
+    <div>
+      <img src="output_pdf.png" alt="PDF">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:4px">X-axis: Values &nbsp;|&nbsp; Y-axis: Density</p>
+      <div class="output-row">
+        <div>
+          <img src="output_qqplot.png" alt="Q-Q plot" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">X: Theoretical Quantiles &nbsp;|&nbsp; Y: Sample Quantiles</p>
+        </div>
+        <div>
+          <img src="output_dist_compare.png" alt="Distribution comparison" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">3-panel: Normal &bull; Exponential &bull; Uniform</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">8 / 12</div>
+</div>
+
+<!-- SLIDE 9: Module 5 - Statistical Inference -->
+<div class="slide">
+  <h2><span class="badge">5</span> Statistical Inference</h2>
+  <p style="margin-bottom:20px">Confidence intervals, t-tests, normality testing, and more.</p>
+  <div class="grid-2">
+    <div>
+      <div class="code-block">
+        <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> StatisticalInference<br><br>
+        si = StatisticalInference(df)<br><br>
+        <span class="cm"># Confidence interval</span><br>
+        ci = si.confidence_interval(<span class="str">'petal_length'</span>, confidence=<span class="kw">0.95</span>)<br>
+        <span class="fn">print</span>(ci[<span class="str">'interpretation'</span>])<br><br>
+        <span class="cm"># T-test</span><br>
+        si.t_test_two_sample(group_col=<span class="str">'species'</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value_col=<span class="str">'sepal_length'</span>)<br><br>
+        <span class="cm"># Normality</span><br>
+        si.normality_test(<span class="str">'sepal_length'</span>)<br>
+        si.plot_normality_hist(<span class="str">'sepal_length'</span>)
+      </div>
+    </div>
+    <div>
+      <div class="output-row">
+        <div>
+          <img src="output_ci.png" alt="CI plot" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">95% CI for petal_length</p>
+        </div>
+        <div>
+          <img src="output_ttest.png" alt="T-test" style="margin:0">
+          <p style="font-size:12px;color:#666;text-align:center">setosa vs versicolor comparison</p>
+        </div>
+      </div>
+      <img src="output_normality.png" alt="Normality plot">
+      <p style="font-size:13px;color:#666;text-align:center;margin-top:4px">Left: Histogram + Normal curve &nbsp;|&nbsp; Right: Q-Q Plot</p>
+    </div>
+  </div>
+  <div class="slide-num">9 / 12</div>
+</div>
+
+<!-- SLIDE 10: Inference Deep Dive -->
+<div class="slide">
+  <h2><span class="badge">5b</span> Inference Highlights</h2>
+  <div class="grid-2">
+    <div class="card">
+      <span class="emoji">&#128202;</span>
+      <h3>Confidence Interval</h3>
+      <div class="code-block" style="font-size:13px">
+        &gt;&gt;&gt; ci[<span class="str">'interpretation'</span>]<br>
+        <span class="str">"We are 95% confident that the true population<br>
+        &nbsp;mean of 'petal_length' lies between<br>
+        &nbsp;3.473 and 4.043."</span>
+      </div>
+      <p>Formula: <span style="color:#ffd200">x &#772; &plusmn; t<sub>&alpha;/2</sub> &times; SE</span></p>
+    </div>
+    <div class="card">
+      <span class="emoji">&#128200;</span>
+      <h3>T-Test Result</h3>
+      <div class="code-block" style="font-size:13px">
+        <span class="str">"There is a significant difference between<br>
+        &nbsp;setosa (M=5.006) and versicolor (M=5.936)<br>
+        &nbsp;(t(98) = -10.521, p = 0.0000)."</span>
+      </div>
+      <p>Cohen's d = <span style="color:#ffd200">-1.48</span> (large effect)</p>
+    </div>
+    <div class="card">
+      <span class="emoji">&#127919;</span>
+      <h3>Z-Test Rejection Region</h3>
+      <img src="output_zregion.png" alt="Z rejection region" style="margin:0">
+      <p style="font-size:12px;color:#666;text-align:center;margin-top:4px">X-axis: Z-score &nbsp;|&nbsp; Y-axis: Density<br>Green = acceptance &nbsp;|&nbsp; Red = rejection</p>
+    </div>
+    <div class="card">
+      <span class="emoji">&#128270;</span>
+      <h3>4 Normality Tests at Once</h3>
+      <p>Shapiro-Wilk &bull; Kolmogorov-Smirnov &bull; Anderson-Darling &bull; D'Agostino-Pearson</p>
+      <p style="font-size:14px;color:#aaa;margin-top:8px">All four tests in a single DataFrame with automatic verdicts.</p>
+    </div>
+  </div>
+  <div class="slide-num">10 / 12</div>
+</div>
+
+<!-- SLIDE 11: Innovation Highlights -->
+<div class="slide">
+  <h2><span class="badge">Creative</span> What Makes This Unique</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#127752;</div>
+      <h3>Rainbow Histograms</h3>
+      <p>Each bin gets a unique color from the rainbow spectrum. Mean (red) and median (green) reference lines are drawn automatically.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#128200;</div>
+      <h3>Distribution Comparison</h3>
+      <p>Three panels side-by-side: Normal vs Exponential vs Uniform fits — instantly see which distribution matches your data.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#128221;</div>
+      <h3>Plain-English CI</h3>
+      <p>Confidence intervals return a full sentence: <em>"We are 95% confident that the true population mean lies between..."</em></p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#127183;</div>
+      <h3>Rejection Region Viz</h3>
+      <p>Interactive-style shaded plot showing acceptance (green) and rejection (red) areas that change with confidence level.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#127800;</div>
+      <h3>3 Built-in Datasets</h3>
+      <p>Iris (biology), Sales (business), Students (education) — ready to demo any concept immediately.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:8px">&#128640;</div>
+      <h3>One-Line Everything</h3>
+      <p>All plots have labeled X & Y axes, bold titles, consistent color themes, and return matplotlib figures for saving.</p>
+    </div>
+  </div>
+  <div class="slide-num">11 / 12</div>
+</div>
+
+<!-- SLIDE 12: How to Use -->
+<div class="slide">
+  <div style="text-align:center">
+    <h2 style="justify-content:center"><span class="badge">&#9654;</span> Get Started</h2>
+    <p style="font-size:20px;max-width:700px;margin:0 auto 30px">
+      Install, explore, and present — in under 5 minutes.
+    </p>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:30px">
+      <div style="background:#1a1a2e;border-radius:14px;padding:24px;border:1px solid #2a2a40;text-align:left;min-width:280px">
+        <div style="font-weight:700;color:#ffd200;margin-bottom:10px">&#127760; Install</div>
+        <div class="code-block" style="font-size:13px;margin:0">
+          pip install -r requirements.txt<br>
+          pip install -e .
+        </div>
+      </div>
+      <div style="background:#1a1a2e;border-radius:14px;padding:24px;border:1px solid #2a2a40;text-align:left;min-width:280px">
+        <div style="font-weight:700;color:#ffd200;margin-bottom:10px">&#128187; Run</div>
+        <div class="code-block" style="font-size:13px;margin:0">
+          python demo_script.py<br>
+          jupyter notebook
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+      <a href="https://github.com/YOUR_USERNAME/Mfirstl-DataAnalysis-Toolkit" target="_blank" class="cta-btn">&#128279; View on GitHub</a>
+    </div>
+    <div class="code-block" style="margin-top:24px;text-align:left;max-width:600px;margin-left:auto;margin-right:auto">
+      <span class="cm"># Quick demo — 6 lines</span><br>
+      <span class="kw">from</span> mfirstl_toolkit <span class="kw">import</span> *<br>
+      df = load_sample_dataset(<span class="str">'iris'</span>)<br>
+      si = StatisticalInference(df)<br>
+      ci = si.confidence_interval(<span class="str">'petal_length'</span>)<br>
+      <span class="fn">print</span>(ci[<span class="str">'interpretation'</span>])<br>
+      ci[<span class="str">'fig'</span>].show()
+    </div>
+    <p class="footer-text">Mfirstl Data Analysis Toolkit v1.0 &mdash; Built with Python, pandas, matplotlib, seaborn &amp; scipy</p>
+  </div>
+  <div class="slide-num">12 / 12</div>
+</div>
+
+</body>
+</html>
